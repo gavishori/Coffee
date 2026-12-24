@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>18 גרם</title>
+<meta name="description" content="תפריט הקפה של הבית, עם הוראות הכנה מדויקות לכל משקה">
+<meta name="theme-color" content="#1c1411">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1411'/%3E%3Ctext x='32' y='43' font-size='31' font-family='Georgia,serif' text-anchor='middle' fill='%23e0a660'%3E18%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home">
+  <header class="hero">
+    <h1><span>18</span> גרם</h1>
+    <p>תפריט הקפה של הבית. בוחרים משקה ומקבלים הוראות הכנה, שלב אחרי שלב.</p>
+  </header>
+  <div id="menu"></div>
+  <details class="base">
+    <summary>מתכון הבסיס <small id="base-line"></small></summary>
+    <p>כל המשקאות מחושבים מהמספרים האלה.</p>
+    <form id="base" onsubmit="return false">
+      <label>קפה טחון (גרם)<input name="dose" data-name="קפה טחון" type="number" inputmode="decimal" step="0.1"></label>
+      <label>אספרסו בכוס (גרם)<input name="yield" data-name="אספרסו בכוס" type="number" inputmode="numeric" step="1"></label>
+      <label>חליטה, מ- (שניות)<input name="timeMin" data-name="זמן החליטה" type="number" inputmode="numeric" step="1"></label>
+      <label>חליטה, עד (שניות)<input name="timeMax" data-name="זמן החליטה" type="number" inputmode="numeric" step="1"></label>
+      <label>כוס גדולה (מ"ל)<input name="bigCup" data-name="הכוס הגדולה" type="number" inputmode="numeric" step="10"></label>
+      <button type="button" id="base-reset">חזרה למתכון המקורי</button>
+    </form>
+    <p id="base-msg" role="status"></p>
+  </details>
+  <footer><a href="credits.html">קרדיטים לתמונות</a></footer>
+</main>
+<main id="drink" hidden></main>
+<script src="menu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
