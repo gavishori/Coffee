@@ -171,3 +171,5 @@ html.guide-open{overflow:hidden}
 .g-legend .num-b{margin:0}
 .steps .arts{margin:0 0 18px}
 .art text.en{direction:ltr}
+.art .mat{fill:#2f3a3c;stroke:#9fb0b2;stroke-width:1.2}
+.art .rib{fill:none;stroke:#9fb0b2;stroke-width:2;opacity:.5}

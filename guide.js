@@ -8,7 +8,7 @@
   bar.innerHTML = GUIDES.map(x => `<button type="button" data-guide="${x.id}">${x.button}</button>`).join("");
 
   /* מילים באנגלית בתוך משפט עברי נשארות בסדר הנכון (1 CUP ולא CUP 1) */
-  const ltr = s => s.replace(/(?:⏻\/)?(?:[12] )?[A-Z][A-Za-z!]*(?: ?\/? ?(?:[12] )?[A-Z][A-Za-z!]*)*/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const ltr = s => s.replace(/‖▶|5V\/1A|(?:⏻\/)?(?:[12] )?[A-Z][A-Za-z!-]*(?: ?\/? ?(?:[12] )?[A-Z][A-Za-z!-]*)*/g, m => `<bdi dir="ltr">${m}</bdi>`);
   const arts = a => `<div class="arts">${[].concat(a).map(n => GUIDE_ART[n]()).join("")}</div>`;
   const partHtml = (p, pi) => {
     let h = p.title ? `<h3>${p.title}</h3>` : "";
