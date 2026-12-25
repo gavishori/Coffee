@@ -128,3 +128,46 @@ html.guide-open{overflow:hidden}
 .g-list{margin:0;padding:0;list-style:none}
 .g-list li,.g-pairs div{padding:14px 0;border-bottom:1px solid var(--line)}
 .g-pairs dt{color:var(--crema);font-weight:700}
+
+/* איורי הסבר */
+.arts{display:grid;gap:14px;margin:12px 0}
+.art{display:block;width:100%;max-width:440px;margin:auto;padding:12px;background:var(--raised);border-radius:14px;direction:ltr;stroke-linejoin:round;stroke-linecap:round}
+.art text{fill:var(--ink);font:600 16px var(--sans);text-anchor:middle;direction:rtl}
+.art .small{font-size:13.5px;fill:var(--soft)}
+.art .accent{fill:var(--crema)}
+.art .lcd{fill:#ffd9a0;font-size:15px}
+.art .big{font-size:27px}
+.art .press{fill:var(--on-crema);font-size:18px}
+.art .metal,.art .knob{fill:#6b5a4f;stroke:var(--soft);stroke-width:1.5}
+.art .knob{fill:#8a776a}
+.art .dark{fill:#120c0a;stroke:var(--soft);stroke-width:1.2}
+.art .hot{fill:var(--crema);stroke:var(--ink);stroke-width:1.5}
+.art .face{fill:#f6ece0;stroke:#120c0a;stroke-width:1.5}
+.art .zone{fill:none;stroke:#b8742c;stroke-width:9;stroke-linecap:butt}
+.art .needle{fill:none;stroke:#120c0a;stroke-width:3}
+.art .needle-c,.art .hole{fill:#120c0a}
+.art .face~.line.thin{stroke:#120c0a}
+.art .line{fill:none;stroke:var(--soft);stroke-width:2.5}
+.art .thin{stroke-width:1.2}
+.art .lead{fill:none;stroke:var(--ink);stroke-width:1.2}
+.art .dash{stroke-dasharray:4 5}
+.art .glass-f{fill:#4a3a31;stroke:var(--soft);stroke-width:1.5}
+.art .badge{fill:var(--crema);stroke:var(--on-crema);stroke-width:1.5}
+.art text.badge-n{fill:var(--on-crema);font-size:14px;font-weight:700}
+.art .led{fill:#ffd9a0}
+.art .coffee{fill:#70401f}
+.art .milk{fill:#e9d6bd}
+.art .cupc{fill:#f6ece0}
+.art .tablet{fill:#fff}
+.art .wand{fill:none;stroke:#d8cbbf;stroke-width:6}
+.art .tip{fill:var(--crema);stroke:#120c0a}
+.art .drip{fill:none;stroke:#a8642f;stroke-width:3}
+.art .ghost{opacity:.4}
+.art .arrow{fill:none;stroke:var(--crema);stroke-width:4}
+.art .arrow-h{fill:var(--crema)}
+.g-legend{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:1.15rem;line-height:1.3}
+.g-legend li{display:flex;align-items:center;gap:8px}
+.num-b{display:inline-flex;flex:none;align-items:center;justify-content:center;width:28px;height:28px;margin-inline-end:8px;border-radius:50%;background:var(--crema);color:var(--on-crema);font:700 1rem var(--sans)}
+.g-legend .num-b{margin:0}
+.steps .arts{margin:0 0 18px}
+.art text.en{direction:ltr}

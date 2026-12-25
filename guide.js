@@ -7,17 +7,23 @@
 
   bar.innerHTML = GUIDES.map(x => `<button type="button" data-guide="${x.id}">${x.button}</button>`).join("");
 
+  /* מילים באנגלית בתוך משפט עברי נשארות בסדר הנכון (1 CUP ולא CUP 1) */
+  const ltr = s => s.replace(/(?:⏻\/)?(?:[12] )?[A-Z][A-Za-z!]*(?: ?\/? ?(?:[12] )?[A-Z][A-Za-z!]*)*/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const arts = a => `<div class="arts">${[].concat(a).map(n => GUIDE_ART[n]()).join("")}</div>`;
   const partHtml = (p, pi) => {
     let h = p.title ? `<h3>${p.title}</h3>` : "";
-    if (p.intro) h += `<p class="g-intro">${p.intro}</p>`;
+    if (p.intro) h += `<p class="g-intro">${ltr(p.intro)}</p>`;
+    if (p.art) h += arts(p.art);
+    if (p.legend) h += `<ol class="g-legend">${p.legend.map((t, i) => `<li><span class="num-b">${i + 1}</span>${t}</li>`).join("")}</ol>`;
     if (p.check) {
-      h += `<ol class="steps">${p.check.map((t, i) => {
+      h += `<ol class="steps">${p.check.map((x, i) => {
+        const [t, art] = [].concat(x);
         const k = `${g.id}-${tab}-${pi}-${i}`;
-        return `<li><button type="button" data-tick="${k}" aria-pressed="${ticks.has(k)}"><span class="n">${i + 1}</span><span>${t}</span></button></li>`;
+        return `<li><button type="button" data-tick="${k}" aria-pressed="${ticks.has(k)}"><span class="n">${i + 1}</span><span>${ltr(t)}</span></button>${art ? arts(art) : ""}</li>`;
       }).join("")}</ol><button type="button" class="g-reset" data-reset="${g.id}-${tab}-${pi}-">התחל מחדש</button>`;
     }
-    if (p.list) h += `<ul class="g-list">${p.list.map(t => `<li>${t}</li>`).join("")}</ul>`;
-    if (p.pairs) h += `<dl class="g-pairs">${p.pairs.map(([a, b]) => `<div><dt><bdi>${a}</bdi></dt><dd>${b}</dd></div>`).join("")}</dl>`;
+    if (p.list) h += `<ul class="g-list">${p.list.map(t => `<li>${ltr(t)}</li>`).join("")}</ul>`;
+    if (p.pairs) h += `<dl class="g-pairs">${p.pairs.map(([a, b], i) => `<div><dt>${p.numbered ? `<span class="num-b">${i + 1}</span>` : ""}<bdi>${a}</bdi></dt><dd>${ltr(b)}</dd></div>`).join("")}</dl>`;
     return `<section>${h}</section>`;
   };
 
