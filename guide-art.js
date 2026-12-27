@@ -54,8 +54,7 @@ const GUIDE_ART = (() => {
       <path class="lead dash" d="M${x - 46} ${s}H${x + 46}"/>${T(x, 192, name, "accent")}${T(x, 213, sub, "small")}`;
   };
 
-  return {
-    machine: () => svg(340, 356, "חזית המכונה עם מספרים לכל חלק", `
+  const machineBody = `
       <path class="glass-f" d="M58 24H176L166 58Q164 66 156 70H78Q70 66 68 58Z"/><path class="dark" d="M56 14Q117 4 178 14V25H56Z"/>
       <rect class="metal" x="56" y="146" width="232" height="146"/>
       <path class="metal" d="M52 72H290Q297 72 297 80V138Q280 150 262 150H82Q62 150 46 138V80Q46 72 52 72Z"/>
@@ -66,7 +65,11 @@ const GUIDE_ART = (() => {
       <path class="metal" d="M104 150H152V166H104Z"/><path class="dark" d="M98 166H158V198Q128 212 98 198Z"/>
       <path class="metal" d="M178 150H244V170H178Z"/><path class="dark" d="M196 170H226V178H196Z"/><circle class="metal" cx="211" cy="192" r="18"/><circle class="line thin" cx="211" cy="192" r="13"/>
       <path class="line" d="M262 150V170"/><path class="wand" d="M274 150V166L318 246"/>
-      <path class="metal" d="M42 292H302L308 344H36Z"/><path class="dark" d="M56 292H288L290 299H54Z"/>
+      <path class="metal" d="M42 292H302L308 344H36Z"/><path class="dark" d="M56 292H288L290 299H54Z"/>`;
+
+  return {
+    kit: { svg, T, N, L, A, machineBody },
+    machine: () => svg(340, 356, "חזית המכונה עם מספרים לכל חלק", `${machineBody}
       ${N(117, 44, 1)}${N(20, 101, 2)}${N(73, 184, 3)}${N(128, 186, 4)}${N(231, 160, 5)}${N(211, 192, 6)}
       ${L(262, 172, 258, 196)}${N(257, 206, 7)}${N(312, 212, 8)}${N(326, 104, 9)}${N(172, 322, 10)}${L(236, 72, 236, 52)}${N(236, 42, 11)}`),
 

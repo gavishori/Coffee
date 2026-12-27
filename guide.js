@@ -15,6 +15,7 @@
     if (p.intro) h += `<p class="g-intro">${ltr(p.intro)}</p>`;
     if (p.art) h += arts(p.art);
     if (p.legend) h += `<ol class="g-legend">${p.legend.map((t, i) => `<li><span class="num-b">${i + 1}</span>${t}</li>`).join("")}</ol>`;
+    if (p.frames) h += `<ol class="g-frames">${p.frames.map(([a, t], i) => `<li>${GUIDE_FRAME(a, t)}<p>${p.unnumbered ? "" : `<span class="num-b">${i + 1}</span>`}<span>${ltr(t)}</span></p></li>`).join("")}</ol>`;
     if (p.check) {
       h += `<ol class="steps">${p.check.map((x, i) => {
         const [t, art] = [].concat(x);
@@ -23,7 +24,9 @@
       }).join("")}</ol><button type="button" class="g-reset" data-reset="${g.id}-${tab}-${pi}-">התחל מחדש</button>`;
     }
     if (p.list) h += `<ul class="g-list">${p.list.map(t => `<li>${ltr(t)}</li>`).join("")}</ul>`;
-    if (p.pairs) h += `<dl class="g-pairs">${p.pairs.map(([a, b], i) => `<div><dt>${p.numbered ? `<span class="num-b">${i + 1}</span>` : ""}<bdi>${a}</bdi></dt><dd>${ltr(b)}</dd></div>`).join("")}</dl>`;
+    if (p.pairs) h += `<dl class="g-pairs">${p.pairs.map(([a, b], i) => `<div><dt>${p.numbered ? `<span class="num-b">${i + (p.from || 1)}</span>` : ""}<bdi>${a}</bdi></dt><dd>${ltr(b)}</dd></div>`).join("")}</dl>`;
+    if (p.table) h += `<div class="g-table"><table><thead><tr>${p.table.head.map(x => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${p.table.rows.map(([a, ...b]) => `<tr><th scope="row">${a}</th>${b.map(x => `<td>${ltr(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    for (const [k, name] of [["warn", "אזהרה"], ["notes", "לתשומת לב"]]) if (p[k]) h += p[k].map(t => `<p class="g-note g-${k}"><b>${name}:</b> ${ltr(t)}</p>`).join("");
     return `<section>${h}</section>`;
   };
 
@@ -33,14 +36,18 @@
       <header class="g-head">
         <h2 id="guide-title">${g.title}</h2>
         <button type="button" class="g-close">סגירה</button>
-        <div class="g-tabs" role="tablist">${g.tabs.map((x, i) => `<button type="button" role="tab" id="gt-${i}" aria-controls="g-panel" aria-selected="${i === tab}" tabindex="${i === tab ? 0 : -1}" data-tab="${i}">${x.name}</button>`).join("")}</div>
+        ${g.chapters
+          ? `<label class="g-chap"><span>פרק</span><select>${g.tabs.map((x, i) => `<option value="${i}"${i === tab ? " selected" : ""}>${i + 1}. ${x.name}</option>`).join("")}</select></label>`
+          : `<div class="g-tabs" role="tablist">${g.tabs.map((x, i) => `<button type="button" role="tab" id="gt-${i}" aria-controls="g-panel" aria-selected="${i === tab}" tabindex="${i === tab ? 0 : -1}" data-tab="${i}">${x.name}</button>`).join("")}</div>`}
       </header>
-      <div class="g-body" id="g-panel" role="tabpanel" aria-labelledby="gt-${tab}">
+      <div class="g-body" id="g-panel" ${g.chapters ? `role="region" aria-label="${t.name}"` : `role="tabpanel" aria-labelledby="gt-${tab}"`}>
+        ${g.chapters ? `<h2 class="g-title">${t.name}</h2>` : ""}
         ${t.note ? `<p class="g-note">${t.note}</p>` : ""}${t.parts.map(partHtml).join("")}
+        ${g.chapters && g.tabs[tab + 1] ? `<button type="button" class="g-next" data-tab="${tab + 1}">הפרק הבא: ${g.tabs[tab + 1].name}</button>` : ""}
       </div>`;
     dlg.scrollTop = 0;
   }
-  function setTab(i) { tab = i; render(); dlg.querySelector(`[data-tab="${i}"]`).focus({ preventScroll: true }); }
+  function setTab(i) { tab = i; render(); dlg.querySelector(g.chapters ? ".g-chap select" : `[data-tab="${i}"]`).focus({ preventScroll: true }); }
 
   /* פתיחה מוסיפה צעד להיסטוריה, כך שכפתור "חזור" בטלפון סוגר את החלון ולא את המשקה */
   function open(id) {
@@ -74,8 +81,9 @@
       b.parentElement.querySelectorAll("[data-tick]").forEach(x => x.setAttribute("aria-pressed", false));
     }
   });
+  dlg.addEventListener("change", e => { if (e.target.matches(".g-chap select")) setTab(+e.target.value); });
   dlg.addEventListener("keydown", e => {
-    if (!e.target.dataset.tab) return;
+    if (g.chapters || !e.target.dataset.tab) return;
     const n = g.tabs.length, d = { ArrowLeft: 1, ArrowRight: -1 }[e.key];
     if (d) { e.preventDefault(); setTab((tab + d + n) % n); }
   });

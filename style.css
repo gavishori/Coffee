@@ -173,3 +173,42 @@ html.guide-open{overflow:hidden}
 .art text.en{direction:ltr}
 .art .mat{fill:#2f3a3c;stroke:#9fb0b2;stroke-width:1.2}
 .art .rib{fill:none;stroke:#9fb0b2;stroke-width:2;opacity:.5}
+
+/* הוראות ההפעלה: בחירת פרק, שלבים מצוירים, טבלאות והערות */
+.g-chap{display:flex;align-items:center;gap:12px;width:100%;font-weight:600}
+.g-chap select{flex:1;min-width:0;min-height:50px;padding:0 14px;border:1px solid var(--crema);border-radius:14px;background:var(--raised);color:var(--ink);font:600 1.15rem var(--sans)}
+.g-title{font-size:2.1rem;padding-top:20px}
+.g-title+section{padding-top:12px}
+.g-next{display:block;width:100%;min-height:56px;margin-top:36px;padding:8px 18px;border:0;border-radius:28px;background:var(--crema);color:var(--on-crema);font:700 1.15rem var(--sans);cursor:pointer}
+.g-frames{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 12px;font-size:1.1rem;line-height:1.35}
+.g-frames p{display:flex;align-items:flex-start;margin:8px 0 0}
+.g-frames b{display:block;color:var(--crema)}
+.art.frame{padding:6px;max-width:none}
+.g-table{overflow-x:auto;margin:12px 0}
+.g-table table{width:100%;border-collapse:collapse;font-size:1.02rem;line-height:1.3}
+.g-table th,.g-table td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.g-table th{color:var(--crema);font-weight:700}
+.g-warn b{color:#ff9d7a}
+.g-notes{border-color:var(--line);font-weight:400}
+.art .water{fill:#7fb6cf;stroke:#dcebf2;stroke-width:1}
+.art .water-l{fill:#4d7486}
+.art .puff{fill:#f3ebe2}
+.art .crema{fill:#d59a4e}
+.art .pale{fill:#a9713f}
+.art .burnt{fill:#3a1c0c}
+.art circle.burnt{fill:#8a5128;stroke:#e2c3a2}
+.art .fast{fill:none;stroke:#b98550;stroke-width:5}
+.art .bean{fill:#8a5128;stroke:#e2c3a2;stroke-width:1}
+.art .beanl{fill:none;stroke:#e2c3a2;stroke-width:1}
+.art .hand{fill:#ecd9c6;stroke:#120c0a;stroke-width:1.3}
+.art .cloth{fill:#7d97a3;stroke:#120c0a;stroke-width:1.2}
+.art .ink{fill:var(--soft)}
+.art .mk{fill:none;stroke:#120c0a;stroke-width:3}
+.art .mk2{fill:none;stroke:#d8cbbf;stroke-width:3.5}
+.art .swirl{fill:none;stroke:#a98a66;stroke-width:3}
+.art .spark{fill:none;stroke:var(--crema)}
+.art .zone2{fill:#d59a4e}
+.art .sel{stroke:var(--crema);stroke-width:2}
+.art text.dk{fill:#120c0a;font-size:13px}
+.art text.bagt{fill:#120c0a;font-size:15px}
+.art .hot~text.press{fill:var(--on-crema)}
