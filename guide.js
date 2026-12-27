@@ -10,6 +10,7 @@
   /* מילים באנגלית בתוך משפט עברי נשארות בסדר הנכון (1 CUP ולא CUP 1) */
   const ltr = s => s.replace(/‖▶|5V\/1A|(?:⏻\/)?(?:[12] )?[A-Z][A-Za-z!-]*(?: ?\/? ?(?:[12] )?[A-Z][A-Za-z!-]*)*/g, m => `<bdi dir="ltr">${m}</bdi>`);
   const arts = a => `<div class="arts">${[].concat(a).map(n => GUIDE_ART[n]()).join("")}</div>`;
+  const thumb = (a, t) => a && !GUIDE_ART[a] ? GUIDE_FRAME(a, t) : "";   // איור קטן ליד השורה
   const partHtml = (p, pi) => {
     let h = p.title ? `<h3>${p.title}</h3>` : "";
     if (p.intro) h += `<p class="g-intro">${ltr(p.intro)}</p>`;
@@ -20,10 +21,10 @@
       h += `<ol class="steps">${p.check.map((x, i) => {
         const [t, art] = [].concat(x);
         const k = `${g.id}-${tab}-${pi}-${i}`;
-        return `<li><button type="button" data-tick="${k}" aria-pressed="${ticks.has(k)}"><span class="n">${i + 1}</span><span>${ltr(t)}</span></button>${art ? arts(art) : ""}</li>`;
+        return `<li${thumb(art, t) ? ' class="pic"' : ""}><button type="button" data-tick="${k}" aria-pressed="${ticks.has(k)}"><span class="n">${i + 1}</span><span>${ltr(t)}</span>${thumb(art, t)}</button>${art && GUIDE_ART[art] ? arts(art) : ""}</li>`;
       }).join("")}</ol><button type="button" class="g-reset" data-reset="${g.id}-${tab}-${pi}-">התחל מחדש</button>`;
     }
-    if (p.list) h += `<ul class="g-list">${p.list.map(t => `<li>${ltr(t)}</li>`).join("")}</ul>`;
+    if (p.list) h += `<ul class="g-list">${p.list.map(x => { const [t, a] = [].concat(x); return a ? `<li class="pic"><span>${ltr(t)}</span>${GUIDE_FRAME(a, t)}</li>` : `<li>${ltr(t)}</li>`; }).join("")}</ul>`;
     if (p.pairs) h += `<dl class="g-pairs">${p.pairs.map(([a, b], i) => `<div><dt>${p.numbered ? `<span class="num-b">${i + (p.from || 1)}</span>` : ""}<bdi>${a}</bdi></dt><dd>${ltr(b)}</dd></div>`).join("")}</dl>`;
     if (p.table) h += `<div class="g-table"><table><thead><tr>${p.table.head.map(x => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${p.table.rows.map(([a, ...b]) => `<tr><th scope="row">${a}</th>${b.map(x => `<td>${ltr(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     for (const [k, name] of [["warn", "אזהרה"], ["notes", "לתשומת לב"]]) if (p[k]) h += p[k].map(t => `<p class="g-note g-${k}"><b>${name}:</b> ${ltr(t)}</p>`).join("");

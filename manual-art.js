@@ -109,7 +109,7 @@ const GUIDE_FRAME = (() => {
     tank: w => w === "filter" ? at(80, 72, TANK + FSTICK, 1.05) + down(80, 6, 32) + S("M42 96L50 100M42 110L50 108M118 96L110 100M118 110L110 108")
       : w === "fill" ? `<path class="metal" d="M0 40H36V130H0Z"/>` + at(82, 72, `<path class="glass-f" d="M-30 -50H30L24 46H-24Z"/><path class="water" d="M-28 -26H28L24 46H-24Z"/><path class="line" d="M-30 -50H30L24 46H-24ZM-28 -26H-10"/>` + FSTICK) + T(94, 42, "MAX", "small") + down(136, 44, 44)
         : `<path class="metal" d="M10 34H70V130H10Z"/><circle class="knob" cx="40" cy="60" r="12"/>` + at(104, 76, `<path class="water" d="M-28 -26H28L24 46H-24Z"/><path class="line" d="M-30 -50H30L24 46H-24Z"/><path class="line" d="M-10 -50V-64H10V-50"/>`, .95) + down(148, 34, 50),
-    press: (w, hold) => (hold ? rays(80, 42, 35, 44, 16) : "") + btn(80, 42, 32, true) + finger(84, 44) + (w === "power" ? T(32, 118, "POWER", "small") : w === "1" ? mug(34, 112, 1.2) : mug(24, 112, 1.1) + mug(51, 112, 1.1)) + (hold ? T(128, 118, "החזקה", "accent small") : ""),
+    press: (w, hold) => (hold ? rays(80, 42, 35, 44, 16) : "") + btn(80, 42, 32, true) + finger(84, 44) + (w === "power" || w === "program" ? T(w === "power" ? 32 : 40, 118, w.toUpperCase(), "small") : w === "1" ? mug(34, 112, 1.2) : mug(24, 112, 1.1) + mug(51, 112, 1.1)) + (hold ? T(128, 118, "החזקה", "accent small") : ""),
     groupWater: () => btn(36, 34, 22, true) + finger(39, 35) + mug(26, 114, .9) + mug(48, 114, .9) + `<path class="metal" d="M84 20H156V48H84Z"/><path class="dark" d="M92 48H148V56H92Z"/>` + drops([[98, 72], [112, 68], [128, 74], [142, 68], [104, 90], [120, 88], [136, 92], [112, 108], [130, 110]]),
     dial: (to, s) => knob(80, 60, 36, to) + (s ? clock(56, 116, `${s} שניות`) : T(80, 120, { steam: "קיטור", water: "מים חמים", standby: "מצב המתנה" }[to], "small")),
     basketIn: () => at(84, 14, BASKET) + down(84, 42, 22) + at(84, 78, PORTA),
@@ -161,7 +161,76 @@ const GUIDE_FRAME = (() => {
     },
   };
 
-  const cache = {};
+  /* איורים לשלבים הכתובים (check ו-list) */
+  const MINI = GUIDE_ART.kit.machineBody;
+  const mini = (x, y, s) => g(`translate(${x} ${y}) scale(${s})`, MINI);
+  const NO = '<path class="no" d="M18 14L142 116M142 14L18 116"/>';
+  const OK = (x, y) => `<path class="arrow" d="M${x - 9} ${y}L${x - 2} ${y + 8}L${x + 11} ${y - 9}"/>`;
+  const PLUG = '<path class="mk2" d="M-6 -16V-6M6 -16V-6"/><path class="dark" d="M-13 -6H13V8Q13 16 0 16Q-13 16 -13 8Z"/><path class="line" d="M0 16V34"/>';
+  const TRAY = '<path class="metal" d="M24 66H136L148 84V112H12V84Z"/><path class="dark" d="M31 69H129L139 83H21Z"/>';
+  const GRID = '<path class="metal" d="M24 0H136L146 14H14Z"/><path class="mk" d="M46 3L42 11M64 3L62 11M80 3V11M96 3L98 11M114 3L118 11"/>';
+  const cupB = (x, y) => `<path class="cupc" d="M${x - 20} ${y}H${x + 20}L${x + 15} ${y + 30}H${x - 15}Z"/>`;
+  const jugIn = (d, tip) => at(70, 80, JUG, .95) + `<path class="wand" d="M118 4L${84} ${tip}"/><circle class="tip" cx="84" cy="${tip}" r="5"/>` + (d === "down" ? down(140, 50, 44) : d === "up" ? up(140, 104, 44) : "");
+  Object.assign(F, {
+    insertUnder: () => STRIP + at(66, 76, PORTA, .9) + up(66, 66, 26),
+    storeWipe: () => '<path class="metal" d="M10 40H150V66H10Z"/><path class="dark" d="M26 66H134L146 104H14Z"/><path class="metal" d="M14 104H146V122H14Z"/>' + at(76, 82, CLOTH, 1),
+    unpack: () => mini(38, 2, .25) + '<path class="cloth" d="M20 74H140V126H20Z"/><path class="line" d="M20 74L6 60M140 74L154 60"/>' + up(142, 50, 34) + T(80, 106, "אריזה", "dk"),
+    washParts: () => FAUCET + drops([[79, 34], [74, 48], [84, 56]]) + at(84, 66, PORTA, .8) + at(40, 40, BASKET, .6) + `${[[30, 100, 8], [48, 112, 10], [112, 114, 9], [130, 102, 6]].map(([x, y, r]) => `<circle class="puff" cx="${x}" cy="${y}" r="${r}"/>`).join("")}`,
+    wipeBody: () => mini(4, 4, .34) + at(100, 88, CLOTH, 1.05),
+    noDunk: () => '<path class="water-l" d="M0 74Q20 68 40 74T80 74T120 74T160 74V130H0Z"/>' + mini(6, 18, .27) + at(126, 66, PLUG) + NO,
+    tankFilterOut: () => at(70, 74, TANK, 1) + at(70, 58, FSTICK) + up(124, 98, 56),
+    filterIn: () => at(80, 22, FILTER, 1.2) + down(80, 40, 18) + '<path class="metal" d="M52 74H108L98 126H62Z"/><circle class="face" cx="80" cy="104" r="10"/>',
+    maxFilter: () => at(80, 72, TANK + FSTICK, 1.05) + OK(134, 70),
+    plug: () => '<rect class="cupc" x="50" y="6" width="60" height="50" rx="7"/><circle class="hole" cx="74" cy="30" r="3.5"/><circle class="hole" cx="86" cy="30" r="3.5"/>' + at(80, 88, PLUG, 1.15) + up(128, 108, 40),
+    ready: () => rays(80, 42, 35, 44, 16) + btn(80, 42, 32, true) + T(80, 108, "POWER", "small"),
+    pumpReady: () => btn(80, 54, 32, true) + T(80, 114, "POWER", "small") + '<path class="line" d="M34 38Q22 54 34 70M22 30Q6 54 22 78M126 38Q138 54 126 70M138 30Q154 54 138 78"/>',
+    water: n => '<path class="metal" d="M40 4H120V32H40Z"/><path class="dark" d="M48 32H112V40H48Z"/>' + drops([[58, 54], [72, 50], [88, 56], [102, 50], [64, 72], [80, 70], [96, 74]]) + (n ? clock(56, 108, `${n} שניות`) : mug(80, 108, 1.1)),
+    emptyTank: () => at(80, 66, TANK, .85) + '<path class="water" d="M61 98H99L98 105H62Z"/>' + arc(80, 64, 54, 40, 140) + arc(80, 64, 54, 220, 320),
+    halfTank: () => at(80, 66, '<path class="water" d="M-27 0H27L24 46H-24Z"/>' + TANK.replace(/<path class="glass-f"[^>]*>/, ""), .85) + arc(80, 64, 54, 40, 140) + arc(80, 64, 54, 220, 320),
+    trayGrid: d => TRAY.replace(/<path class="dark"[^>]*>/, '<path class="dark" d="M31 69H129L139 83H21Z"/>') + at(0, 14, GRID) + (d === "up" ? up(80, 60, 20) : down(80, 36, 20)),
+    trayGuardS: () => TRAY + '<path class="hot" d="M22 88H138V110H22Z"/>' + T(80, 104, "מגן", "dk") + down(80, 20, 34),
+    trayMove: d => mini(46, 0, .3) + '<path class="hot" d="M58 98H148L152 114H54Z"/>' + (d === "in" ? right(12, 106, 24) : left(40, 106, 24)),
+    trayFloat: () => TRAY + '<path class="hot" d="M68 38H92V74H68Z"/>' + up(120, 58, 34),
+    trayWash: () => FAUCET + drops([[79, 32], [74, 44], [84, 48]]) + g("translate(0 6)", TRAY) + at(46, 70, CLOTH, .8),
+    trayStore: () => '<path class="metal" d="M10 14H150V44H10Z"/><path class="dark" d="M26 44H134L144 84H16Z"/><path class="metal" d="M16 84H144V104H16Z"/>' + at(58, 58, BASKET, .5) + '<path class="mk2" d="M92 62L118 72"/>' + down(80, 100, 16),
+    cradleIn: () => CRADLE + at(80, 62, FUNNEL, .55) + at(80, 66, FRONT, .85) + up(142, 112, 32),
+    cradleOut: () => CRADLE + at(80, 62, FUNNEL, .55) + at(80, 66, FRONT, .85) + down(142, 76, 36),
+    cradleHold: () => CRADLE + at(80, 52, FUNNEL, .6) + at(80, 56, FRONT, .9) + finger(84, 82) + T(134, 108, "החזקה", "small"),
+    grindTo: w => T(80, 26, "GRIND SIZE", "small") + '<path class="metal" d="M14 40H146Q132 84 80 86Q28 84 14 40Z"/>' + (w === "fine" ? T(80, 66, "דק", "press2") + left(104, 108, 46) : T(80, 66, "גס", "press2") + right(56, 108, 46)),
+    amountTo: w => btn(80, 58, 36, true) + '<circle class="metal" cx="80" cy="58" r="22"/>' + (w === "less" ? arc(80, 58, 46, 70, -40) + T(80, 124, "פחות: LESS", "small") : arc(80, 58, 46, 40, 150) + T(80, 124, "יותר: MORE", "small")),
+    settle: () => at(84, 62, PORTA) + '<path class="coffee" d="M52 62Q84 36 116 62Z"/>' + at(22, 30, '<path class="hand" d="M-14 -10H20Q28 -10 28 -3L34 12Q30 20 24 14L16 8H-14Z"/>') + S("M58 30L64 38M72 24L74 34M46 40L54 45"),
+    funnelOff: () => at(84, 36, FUNNEL) + at(84, 78, PORTA) + up(142, 62, 44),
+    razorIn: () => at(84, 48, RAZOR) + down(142, 14, 40) + at(84, 78, PORTA),
+    dosed: () => at(84, 52, PORTA) + '<path class="coffee" d="M50 52H118V47H50Z"/>' + OK(80, 24),
+    cupsUnder: () => '<path class="metal" d="M40 2H120V14H40Z"/>' + at(80, 14, FRONT, .9) + cupB(56, 74) + cupB(104, 74) + '<path class="metal" d="M24 106H136V118H24Z"/>' + right(8, 90, 18),
+    cupWarm: () => '<path class="metal" d="M14 92H146V118H14Z"/><path class="dark" d="M22 84H138V92H22Z"/>' + cupB(56, 54) + cupB(106, 54) + steamI(56, 36) + steamI(106, 36),
+    portaWarm: () => FAUCET + drops([[79, 34], [74, 46], [84, 50]]) + at(84, 66, PORTA) + steamI(38, 40) + steamI(130, 52),
+    choose: () => btn(44, 42, 26, true) + btn(116, 42, 26, true) + mug(44, 94, 1.1) + mug(104, 94) + mug(129, 94) + T(80, 47, "או", "accent"),
+    release: () => btn(80, 72, 32, false) + at(84, 34, finger(0, 0), .9) + up(136, 64, 36) + T(80, 124, "לשחרר", "small"),
+    program: n => btn(38, 34, 24, false) + T(38, 74, "PROG", "small") + btn(116, 34, 24, true) + finger(118, 36) + (n === "1" ? mug(116, 112) : mug(104, 112) + mug(129, 112)) + '<path class="lead" d="M68 34H86M81 29L86 34L81 39"/>' + T(38, 114, "נשמר", "accent"),
+    pick: () => btn(80, 40, 30, true) + finger(84, 42) + clock(56, 116, "5 שניות"),
+    whiteLight: w => (w === "flash" ? rays(80, 46, 26, 40, 14) : "") + '<circle class="puff" cx="80" cy="46" r="18"/>' + (w === "flash" ? T(80, 112, "מתחמם", "small") : T(80, 112, "מוכן", "accent")),
+    milkFill: () => '<path class="milk" d="M58 -2H72L68 46H62Z"/>' + at(76, 82, JUG) + '<path class="lead dash" d="M34 78H124"/>' + '<path class="arrow-h" d="M20 70L32 78L20 86Z"/>',
+    milkCold: () => '<path class="milk" d="M56 40L68 18V6H92V18L104 40V122H56Z"/><path class="water" d="M56 66H104V94H56Z"/>' + T(80, 85, "חלב", "dk") + '<path class="line" d="M130 28V60M116 36L144 52M144 36L116 52"/>',
+    tipIn: () => jugIn("", 86) + T(136, 84, '1-2', "small") + T(136, 100, 'ס"מ', "small") + '<path class="lead" d="M88 76H120M88 86H120"/>',
+    jugLower: () => jugIn("down", 77),
+    tipSurface: () => jugIn("", 78) + '<circle class="puff" cx="66" cy="76" r="4"/><circle class="puff" cx="56" cy="79" r="3"/><circle class="puff" cx="74" cy="72" r="3"/>' + '<path class="swirl" d="M50 96Q70 84 90 96"/>',
+    jugDeep: () => jugIn("up", 104) + T(30, 24, "60-65°", "accent"),
+    jugTap: () => at(76, 58, JUG, .95) + '<path class="metal" d="M8 100H152V112H8Z"/>' + down(142, 40, 40) + S("M34 92L26 86M118 92L126 86"),
+    jugSwirl: () => at(76, 74, JUG, .95) + '<path class="swirl" d="M50 84Q76 100 102 84"/>' + arc(76, 60, 48, -60, 60),
+    pourMilk: () => g("translate(52 46) scale(-.8 .8) rotate(-52)", JUG) + '<path class="milk" d="M88 46Q104 60 104 92H98Q98 66 84 54Z"/>' + '<path class="cupc" d="M66 88H136L126 124H76Z"/><path class="coffee" d="M69 98H133L130 108H72Z"/>',
+    hotWater: () => '<path class="metal" d="M40 4H120V20H40Z"/><path class="wand" d="M80 20V34"/><path class="water" d="M77 38H83V90H77Z"/><path class="cupc" d="M48 80H112L104 122H56Z"/>' + steamI(36, 62) + steamI(126, 62),
+    discBasket: () => '<ellipse class="dark" cx="80" cy="22" rx="28" ry="8"/>' + down(80, 38, 28) + at(80, 88, BASKET, 1.3),
+    basketRun: () => STRIP + at(80, 34, FRONT, 1.1) + drops([[64, 100], [96, 100], [62, 118], [98, 118]]),
+    cool: () => mini(4, 6, .33) + '<path class="line" d="M136 30V66M120 39L152 57M152 39L120 57"/>',
+    tipWash: () => GLASS + '<g transform="translate(80 92) rotate(65)"><rect class="hand" x="-9" y="-16" width="18" height="32" rx="7"/><circle class="hole" cx="0" cy="-10" r="2"/></g>' + steamI(80, 44),
+    unplug: () => '<rect class="cupc" x="50" y="4" width="60" height="44" rx="7"/><circle class="hole" cx="74" cy="26" r="3.5"/><circle class="hole" cx="86" cy="26" r="3.5"/>' + at(80, 90, PLUG, 1.1) + down(128, 60, 40),
+    clean: () => mini(4, 6, .33) + OK(136, 56),
+    upright: () => mini(28, 18, .3) + '<path class="metal" d="M8 124H152V130H8Z"/>' + up(146, 100, 56),
+    sachet: () => '<path class="cloth" d="M44 4L86 16L74 48L34 34Z"/><path class="puff" d="M80 46L74 72H88Z"/>' + GLASS.replace("M37 58", "M37 74").replace("H123L", "H121L") + T(80, 98, "1 ליטר", ""),
+    tankRinse: () => FAUCET + drops([[79, 32], [76, 44]]) + at(80, 86, '<path class="water" d="M-28 -26H28L24 46H-24Z"/><path class="line" d="M-30 -50H30L24 46H-24Z"/>', .8) + T(134, 92, "2 ליטר", "small"),
+  });
+
   const frame = (spec, label) => {
     const [n, ...a] = spec.split(" ");
     return svg(W, H, label.replace(/<[^>]+>/g, ""), F[n](...a)).replace('class="art"', 'class="art frame"');

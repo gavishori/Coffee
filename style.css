@@ -212,3 +212,10 @@ html.guide-open{overflow:hidden}
 .art text.dk{fill:#120c0a;font-size:13px}
 .art text.bagt{fill:#120c0a;font-size:15px}
 .art .hot~text.press{fill:var(--on-crema)}
+.pic .frame{width:132px;margin:0;align-self:start}
+.steps .pic button{grid-template-columns:30px 1fr 132px;font-size:1.25rem}
+.g-list .pic{display:grid;grid-template-columns:1fr 132px;gap:10px}
+.steps [aria-pressed=true] .frame{opacity:.45}
+.art .no{fill:none;stroke:#e0705a;stroke-width:6}
+.art text.press2{fill:#fff;font-size:20px}
+.steps .pic .n{font-size:1.8rem}
